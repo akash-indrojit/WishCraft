@@ -1,0 +1,7 @@
+Django==6.1.4
+Pillow
+dj-database-url
+python-dotenv
+gunicorn
+whitenoise
+psycopg[binary]

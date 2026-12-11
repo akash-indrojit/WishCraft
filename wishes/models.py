@@ -1,0 +1,62 @@
+
+import uuid
+from django.db import models
+
+
+class BirthdayWish(models.Model):
+
+    LANGUAGE_CHOICES = [
+        ('en', 'English'),
+        ('bn', 'Bangla'),
+    ]
+
+    THEME_CHOICES = [
+        ('romantic', 'Romantic'),
+        ('cute', 'Cute'),
+        ('royal', 'Royal'),
+        ('minimal', 'Minimal'),
+        ('floral', 'Floral'),
+        ('dark', 'Dark'),
+        ('pastel', 'Pastel'),
+        ('party', 'Party'),
+        ('elegant', 'Elegant'),
+        ('surprise', 'Surprise'),
+    ]
+
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid.uuid4,
+        editable=False
+    )
+
+    recipient_name = models.CharField(max_length=100)
+    sender_name = models.CharField(max_length=100)
+
+    title = models.CharField(max_length=200)
+    message = models.TextField()
+
+    photo = models.ImageField(
+        upload_to='birthday_photos/',
+        blank=True,
+        null=True
+    )
+
+    language = models.CharField(
+        max_length=2,
+        choices=LANGUAGE_CHOICES,
+        default='en'
+    )
+
+    theme = models.CharField(
+        max_length=20,
+        choices=THEME_CHOICES,
+        default='romantic'
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return f"Birthday Wish for {self.recipient_name}"
+

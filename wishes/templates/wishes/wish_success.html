@@ -1,0 +1,78 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wish Created - WishCraft</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #e3f2fd);
+            text-align: center;
+            padding: 60px 15px;
+        }
+
+        .card {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 35px 20px;
+            border-radius: 20px;
+        }
+
+        h1 { color: #e75480; }
+
+        .link {
+            background: #fce4ec;
+            padding: 12px;
+            border-radius: 10px;
+            word-break: break-all;
+        }
+
+        button {
+            background: #e75480;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>🎉 Wish Created!</h1>
+
+        <p>Your Birthday Wish has been saved successfully.</p>
+
+        <p>Your Share Link:</p>
+
+        <p class="link" id="wishLink">
+            {{ request.scheme }}://{{ request.get_host }}{% url 'wish_detail' wish_id=wish_id %}
+        </p>
+
+        <button onclick="copyLink()">Copy Link</button>
+
+        <br>
+
+        <a href="/">Create Another Wish</a>
+    </div>
+
+    <script>
+        function copyLink() {
+            const link = document.getElementById("wishLink").innerText.trim();
+
+            navigator.clipboard.writeText(link).then(function() {
+                alert("Link copied successfully!");
+            }).catch(function() {
+                alert("Please copy the link manually.");
+            });
+        }
+    </script>
+</body>
+</html>
