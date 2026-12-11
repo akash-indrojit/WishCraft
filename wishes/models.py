@@ -60,3 +60,16 @@ class BirthdayWish(models.Model):
     def __str__(self):
         return f"Birthday Wish for {self.recipient_name}"
 
+class BirthdayWishMessage(models.Model):
+    wish = models.ForeignKey(
+        BirthdayWish,
+        on_delete=models.CASCADE,
+        related_name='messages'
+    )
+
+    message = models.TextField()
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Message for {self.wish.recipient_name}"

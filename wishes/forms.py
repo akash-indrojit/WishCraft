@@ -1,7 +1,6 @@
 
 from django import forms
-from .models import BirthdayWish
-
+from .models import BirthdayWish, BirthdayWishMessage
 
 class BirthdayWishForm(forms.ModelForm):
 
@@ -37,3 +36,15 @@ class BirthdayWishForm(forms.ModelForm):
             }),
         }
 
+class BirthdayWishMessageForm(forms.ModelForm):
+
+    class Meta:
+        model = BirthdayWishMessage
+        fields = ['message']
+
+        widgets = {
+            'message': forms.Textarea(attrs={
+                'placeholder': 'Write another birthday message...',
+                'rows': 4,
+            }),
+        }

@@ -1,7 +1,7 @@
- 
 from django.shortcuts import render, redirect, get_object_or_404
+
 from .forms import BirthdayWishForm
-from .models import BirthdayWish
+from .models import BirthdayWish, BirthdayWishMessage
 
 
 def create_wish(request):
@@ -14,10 +14,23 @@ def create_wish(request):
 
         if form.is_valid():
             wish = form.save()
+
+            extra_messages = request.POST.getlist('extra_messages')
+
+            for message in extra_messages:
+                message = message.strip()
+
+                if message:
+                    BirthdayWishMessage.objects.create(
+                        wish=wish,
+                        message=message
+                    )
+
             return redirect(
                 'wish_success',
                 wish_id=wish.id
             )
+
     else:
         form = BirthdayWishForm()
 
@@ -46,5 +59,8 @@ def wish_detail(request, wish_id):
     return render(
         request,
         'wishes/wish_detail.html',
-        {'wish': wish}
+        {
+            'wish': wish,
+            'extra_messages': wish.messages.all(),
+        }
     )
