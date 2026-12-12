@@ -32,11 +32,21 @@ class BirthdayWish(models.Model):
     recipient_name = models.CharField(max_length=100)
     sender_name = models.CharField(max_length=100)
 
-    title = models.CharField(max_length=200)
+    title = models.CharField(
+        max_length=200,
+        blank=True
+    )
+
     message = models.TextField()
 
     photo = models.ImageField(
         upload_to='birthday_photos/',
+        blank=True,
+        null=True
+    )
+
+    background_photo = models.ImageField(
+        upload_to='birthday_backgrounds/',
         blank=True,
         null=True
     )
@@ -54,13 +64,60 @@ class BirthdayWish(models.Model):
     )
 
     created_at = models.DateTimeField(auto_now_add=True)
-
     is_active = models.BooleanField(default=True)
 
     def __str__(self):
         return f"Birthday Wish for {self.recipient_name}"
 
+
+class BirthdayWishPhoto(models.Model):
+
+    wish = models.ForeignKey(
+        BirthdayWish,
+        on_delete=models.CASCADE,
+        related_name='photos'
+    )
+
+    photo = models.ImageField(
+        upload_to='birthday_photos/'
+    )
+
+    note = models.TextField(
+        blank=True,
+        null=True
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Photo for {self.wish.recipient_name}"
+
+
+class BirthdayWishVideo(models.Model):
+
+    wish = models.ForeignKey(
+        BirthdayWish,
+        on_delete=models.CASCADE,
+        related_name='videos'
+    )
+
+    video = models.FileField(
+        upload_to='birthday_videos/'
+    )
+
+    note = models.TextField(
+        blank=True,
+        null=True
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Video for {self.wish.recipient_name}"
+
+
 class BirthdayWishMessage(models.Model):
+
     wish = models.ForeignKey(
         BirthdayWish,
         on_delete=models.CASCADE,

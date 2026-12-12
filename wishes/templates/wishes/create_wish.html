@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>WishCraft - Birthday Wish Generator</title>
 
     <style>
@@ -15,7 +16,7 @@
             margin: 0;
             padding: 25px 15px;
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #ffe0ec, #e8dcff);
+            background: linear-gradient(135deg, #fce4ec, #e3f2fd);
             color: #333;
         }
 
@@ -25,7 +26,7 @@
             background: white;
             padding: 25px;
             border-radius: 20px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
         }
 
         h1 {
@@ -48,71 +49,87 @@
 
         input, textarea, select {
             width: 100%;
-            padding: 12px;
+            padding: 13px;
             border: 1px solid #ddd;
             border-radius: 10px;
             font-size: 15px;
-            font-family: inherit;
+        }
+
+        input[type="file"] {
+            background: #fff8fb;
+            padding: 12px;
         }
 
         textarea {
             resize: vertical;
         }
 
-        .message-card {
-            background: #fff5f8;
-            border: 1px solid #f5c6d5;
-            padding: 14px;
+        .help-text {
+            color: #888;
+            font-size: 12px;
+            margin-top: 6px;
+            line-height: 1.6;
+        }
+
+        .photo-box,
+        .video-box,
+        .extra-message {
+            margin-top: 12px;
+            padding: 15px;
+            background: #fff8fb;
+            border: 1px solid #f3d5e2;
             border-radius: 12px;
+        }
+
+        .photo-note,
+        .video-note {
             margin-top: 12px;
         }
 
-        .message-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            color: #d94378;
-            font-weight: bold;
+        button {
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
         }
 
         .remove-btn {
-            background: #ffe1e1;
-            color: #c62828;
-            border: none;
-            padding: 7px 12px;
-            border-radius: 8px;
-            cursor: pointer;
+            width: auto;
+            padding: 8px 14px;
+            margin-top: 10px;
+            background: #777;
+            font-size: 13px;
         }
 
         .add-btn {
             width: 100%;
-            margin-top: 12px;
             padding: 12px;
-            background: #fce4ec;
-            color: #c2185b;
-            border: 1px dashed #e75480;
-            border-radius: 10px;
+            margin-top: 15px;
+            background: #9b59b6;
             font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
         }
 
         .submit-btn {
             width: 100%;
-            margin-top: 25px;
             padding: 15px;
-            background: linear-gradient(135deg, #e75480, #a855f7);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 16px;
+            margin-top: 25px;
+            background: #e75480;
+            font-size: 17px;
             font-weight: bold;
-            cursor: pointer;
         }
 
         button:active {
             transform: scale(0.98);
+        }
+
+        hr {
+            margin-top: 25px;
+            border: 0;
+            border-top: 1px solid #eee;
+        }
+
+        .section-title {
+            color: #d94c83;
         }
 
         .footer {
@@ -144,26 +161,173 @@
         <label>Your Name</label>
         {{ form.sender_name }}
 
-        <label>Birthday Title</label>
+        <label>Birthday Title (Optional)</label>
         {{ form.title }}
+
+        <p class="help-text">
+            You can leave the title empty.
+        </p>
 
         <label>Your Message</label>
         {{ form.message }}
 
-        <div id="extra-messages"></div>
+        <hr>
 
-        <button type="button" class="add-btn" onclick="addMessage()">
+        <!-- BIRTHDAY PHOTOS -->
+
+        <h3 class="section-title">
+            📸 Birthday Photos
+        </h3>
+
+        <p class="help-text">
+            Upload as many photos as you want.
+            Photos are completely optional.
+            You can also add an individual note to each photo.
+        </p>
+
+        <div id="photoContainer">
+
+            <div class="photo-box">
+
+                <label>Birthday Photo 1 (Optional)</label>
+
+                <input
+                    type="file"
+                    name="photo_1"
+                    accept="image/*"
+                >
+
+                <div class="photo-note">
+
+                    <label>📝 Note for Photo 1 (Optional)</label>
+
+                    <textarea
+                        name="photo_note_1"
+                        rows="3"
+                        placeholder="Write a special memory about this photo..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="add-btn"
+            onclick="addPhoto()"
+        >
+            + Add Another Photo
+        </button>
+
+
+        <hr>
+
+        <!-- BIRTHDAY VIDEOS -->
+
+        <h3 class="section-title">
+            🎬 Birthday Videos
+        </h3>
+
+        <p class="help-text">
+            Upload short birthday videos.
+            Videos are optional.
+            You can add multiple videos with individual notes.
+        </p>
+
+        <div id="videoContainer">
+
+            <div class="video-box">
+
+                <label>Birthday Video 1 (Optional)</label>
+
+                <input
+                    type="file"
+                    name="video_1"
+                    accept="video/*"
+                >
+
+                <div class="video-note">
+
+                    <label>📝 Note for Video 1 (Optional)</label>
+
+                    <textarea
+                        name="video_note_1"
+                        rows="3"
+                        placeholder="Write something special about this video..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="add-btn"
+            onclick="addVideo()"
+        >
+            + Add Another Video
+        </button>
+
+
+        <hr>
+
+        <!-- BACKGROUND -->
+
+        <label>Upload Custom Background Photo (Optional)</label>
+
+        {{ form.background_photo }}
+
+        <p class="help-text">
+            Leave this empty to use the selected theme's default background.
+        </p>
+
+
+        <!-- LANGUAGE -->
+
+        <label>Choose Language</label>
+
+        {{ form.language }}
+
+
+        <!-- THEMES -->
+
+        <label>Choose Theme</label>
+
+        {{ form.theme }}
+
+        <p class="help-text">
+            Choose from 10 beautiful birthday themes.
+        </p>
+
+
+        <hr>
+
+        <!-- SPECIAL MESSAGES -->
+
+        <h3 class="section-title">
+            💌 Special Messages (Optional)
+        </h3>
+
+        <p class="help-text">
+            Skip this section or add as many special messages as you like.
+        </p>
+
+        <div id="messageContainer"></div>
+
+        <button
+            type="button"
+            class="add-btn"
+            onclick="addMessage()"
+        >
             + Add Another Message
         </button>
 
-        <label>Upload Photo</label>
-        {{ form.photo }}
 
-        <label>Choose Language</label>
-        {{ form.language }}
-
-        <label>Choose Theme</label>
-        {{ form.theme }}
+        <!-- SUBMIT -->
 
         <button type="submit" class="submit-btn">
             Create Birthday Wish 🎉
@@ -177,48 +341,233 @@
 
 </div>
 
+
 <script>
+
+    let photoCount = 1;
+    let videoCount = 1;
     let messageCount = 0;
 
+
+    // ADD PHOTO
+
+    function addPhoto() {
+
+        photoCount++;
+
+        const container = document.getElementById('photoContainer');
+
+        const photoBox = document.createElement('div');
+
+        photoBox.className = 'photo-box';
+
+        photoBox.innerHTML = `
+
+            <label>Birthday Photo ${photoCount} (Optional)</label>
+
+            <input
+                type="file"
+                name="photo_${photoCount}"
+                accept="image/*"
+            >
+
+            <div class="photo-note">
+
+                <label>📝 Note for Photo ${photoCount} (Optional)</label>
+
+                <textarea
+                    name="photo_note_${photoCount}"
+                    rows="3"
+                    placeholder="Write a special memory about this photo..."
+                ></textarea>
+
+            </div>
+
+            <button
+                type="button"
+                class="remove-btn"
+                onclick="removePhoto(this)"
+            >
+                Remove
+            </button>
+
+        `;
+
+        container.appendChild(photoBox);
+    }
+
+
+    // REMOVE PHOTO
+
+    function removePhoto(button) {
+
+        button.parentElement.remove();
+
+        updatePhotoNumbers();
+    }
+
+
+    // UPDATE PHOTO LABELS
+
+    function updatePhotoNumbers() {
+
+        const boxes = document.querySelectorAll('.photo-box');
+
+        boxes.forEach((box, index) => {
+
+            const number = index + 1;
+
+            box.querySelector('label').textContent =
+                `Birthday Photo ${number} (Optional)`;
+
+            box.querySelector('.photo-note label').textContent =
+                `📝 Note for Photo ${number} (Optional)`;
+
+        });
+    }
+
+
+    // ADD VIDEO
+
+    function addVideo() {
+
+        videoCount++;
+
+        const container = document.getElementById('videoContainer');
+
+        const videoBox = document.createElement('div');
+
+        videoBox.className = 'video-box';
+
+        videoBox.innerHTML = `
+
+            <label>Birthday Video ${videoCount} (Optional)</label>
+
+            <input
+                type="file"
+                name="video_${videoCount}"
+                accept="video/*"
+            >
+
+            <div class="video-note">
+
+                <label>📝 Note for Video ${videoCount} (Optional)</label>
+
+                <textarea
+                    name="video_note_${videoCount}"
+                    rows="3"
+                    placeholder="Write something special about this video..."
+                ></textarea>
+
+            </div>
+
+            <button
+                type="button"
+                class="remove-btn"
+                onclick="removeVideo(this)"
+            >
+                Remove
+            </button>
+
+        `;
+
+        container.appendChild(videoBox);
+    }
+
+
+    // REMOVE VIDEO
+
+    function removeVideo(button) {
+
+        button.parentElement.remove();
+
+        updateVideoNumbers();
+    }
+
+
+    // UPDATE VIDEO LABELS
+
+    function updateVideoNumbers() {
+
+        const boxes = document.querySelectorAll('.video-box');
+
+        boxes.forEach((box, index) => {
+
+            const number = index + 1;
+
+            box.querySelector('label').textContent =
+                `Birthday Video ${number} (Optional)`;
+
+            box.querySelector('.video-note label').textContent =
+                `📝 Note for Video ${number} (Optional)`;
+
+        });
+    }
+
+
+    // ADD SPECIAL MESSAGE
+
     function addMessage() {
+
         messageCount++;
 
-        const container = document.getElementById('extra-messages');
+        const container = document.getElementById('messageContainer');
 
-        const card = document.createElement('div');
-        card.className = 'message-card';
+        const messageBox = document.createElement('div');
 
-        const heading = document.createElement('div');
-        heading.className = 'message-heading';
+        messageBox.className = 'extra-message';
 
-        const title = document.createElement('span');
-        title.textContent = 'MESSAGE ' + (messageCount + 1);
+        messageBox.innerHTML = `
 
-        const remove = document.createElement('button');
-        remove.type = 'button';
-        remove.className = 'remove-btn';
-        remove.textContent = 'Remove';
+            <label>Special Message ${messageCount}</label>
 
-        remove.onclick = function() {
-            card.remove();
-        };
+            <textarea
+                name="extra_messages"
+                rows="3"
+                placeholder="Write another special message..."
+            ></textarea>
 
-        heading.appendChild(title);
-        heading.appendChild(remove);
+            <button
+                type="button"
+                class="remove-btn"
+                onclick="removeMessage(this)"
+            >
+                Remove
+            </button>
 
-        const textarea = document.createElement('textarea');
-        textarea.name = 'extra_messages';
-        textarea.rows = 4;
-        textarea.placeholder = 'Write another birthday message...';
-        textarea.required = true;
+        `;
 
-        card.appendChild(heading);
-        card.appendChild(textarea);
-
-        container.appendChild(card);
+        container.appendChild(messageBox);
     }
+
+
+    // REMOVE SPECIAL MESSAGE
+
+    function removeMessage(button) {
+
+        button.parentElement.remove();
+
+        updateMessageNumbers();
+    }
+
+
+    // UPDATE MESSAGE NUMBERS
+
+    function updateMessageNumbers() {
+
+        const boxes = document.querySelectorAll('.extra-message');
+
+        messageCount = boxes.length;
+
+        boxes.forEach((box, index) => {
+
+            box.querySelector('label').textContent =
+                `Special Message ${index + 1}`;
+
+        });
+    }
+
 </script>
 
 </body>
 </html>
-

@@ -1,48 +1,207 @@
 
 {% load static %}
 <!DOCTYPE html>
-<html lang="{{ wish.language }}">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{{ wish.title }} - WishCraft</title>
+    <title>{% if wish.title %}{{ wish.title }}{% else %}Birthday Surprise{% endif %} - WishCraft</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 
     <style>
         * {
             box-sizing: border-box;
         }
 
+        /* Theme Background */
+
+        html {
+            min-height: 100%;
+        }
+
         body {
             margin: 0;
             min-height: 100vh;
-            padding: 35px 15px;
+            padding: 25px 15px;
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #ffe0ec, #e8dcff);
+            text-align: center;
             color: #333;
-            overflow-x: hidden;
-            transition: background 0.5s;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.16),
+                    rgba(0, 0, 0, 0.16)
+                ),
+                var(--theme-bg);
+
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
         }
 
-        .birthday-card {
-            position: relative;
-            max-width: 650px;
-            margin: auto;
-            padding: 35px 25px;
-            border-radius: 25px;
+        /* 10 Theme Photos */
+
+        body.theme-romantic {
+            --theme-bg: url("{% static 'wishes/themes/romantic.jpg' %}");
+        }
+
+        body.theme-cute {
+            --theme-bg: url("{% static 'wishes/themes/cute.jpg' %}");
+        }
+
+        body.theme-royal {
+            --theme-bg: url("{% static 'wishes/themes/royal.jpg' %}");
+            color: white;
+        }
+
+        body.theme-minimal {
+            --theme-bg: url("{% static 'wishes/themes/minimal.jpg' %}");
+        }
+
+        body.theme-floral {
+            --theme-bg: url("{% static 'wishes/themes/floral.jpg' %}");
+        }
+
+        body.theme-dark {
+            --theme-bg: url("{% static 'wishes/themes/dark.jpg' %}");
+            color: white;
+        }
+
+        body.theme-pastel {
+            --theme-bg: url("{% static 'wishes/themes/pastel.jpg' %}");
+        }
+
+        body.theme-party {
+            --theme-bg: url("{% static 'wishes/themes/party.jpg' %}");
+        }
+
+        body.theme-elegant {
+            --theme-bg: url("{% static 'wishes/themes/elegant.jpg' %}");
+        }
+
+        body.theme-surprise {
+            --theme-bg: url("{% static 'wishes/themes/surprise.jpg' %}");
+        }
+
+        /* Unlock Screen */
+
+        .unlock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255,255,255,.35), transparent 25%),
+                radial-gradient(circle at 85% 80%, rgba(255,215,140,.35), transparent 25%),
+                linear-gradient(135deg, #e9a4d1, #9c7be8, #f5c8d8);
+        }
+
+        .unlock-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 42px 25px;
+            border: 1px solid rgba(255,255,255,.5);
+            border-radius: 28px;
+            background: rgba(255,255,255,.20);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 15px 50px rgba(65,25,90,.25);
+        }
+
+        .unlock-card h1 {
+            margin: 0 0 30px;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(48px, 10vw, 62px);
+            font-weight: 400;
+            font-variant: normal;
+            text-transform: none;
+            letter-spacing: 1px;
+            line-height: 1.3;
+
+            background: linear-gradient(
+                110deg,
+                #fff8df,
+                #f9d77e,
+                #fff2c5,
+                #d9ad55,
+                #fff4d0
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 3px 8px rgba(92,48,112,.35));
+        }
+
+        .unlock-card h1::after {
+            content: "";
+            display: block;
+            width: 95px;
+            height: 2px;
+            margin: 17px auto 0;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #f8d987,
+                #fff4d0,
+                #f8d987,
+                transparent
+            );
+        }
+
+        .unlock-card input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,.7);
+            border-radius: 12px;
+            outline: none;
+            background: rgba(255,255,255,.9);
+            font-size: 16px;
             text-align: center;
-            background: rgba(255,255,255,0.94);
-            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
-            overflow: hidden;
-            animation: appear 1s ease;
+        }
+
+        .unlock-card button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #fff0c2, #ffd36e);
+            color: #613c72;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(70,30,90,.2);
+        }
+
+        /* Main Content */
+
+        .surprise-content {
+            display: none;
+            max-width: 700px;
+            margin: 35px auto;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,.5);
+            border-radius: 25px;
+            background: rgba(255,255,255,.88);
+            box-shadow: 0 12px 40px rgba(0,0,0,.12);
+            color: #333;
+            animation: appear .8s ease;
         }
 
         @keyframes appear {
             from {
                 opacity: 0;
-                transform: translateY(25px);
+                transform: translateY(20px);
             }
             to {
                 opacity: 1;
@@ -50,356 +209,473 @@
             }
         }
 
-        .top-decoration {
-            font-size: 35px;
-            margin-bottom: 10px;
-            animation: float 3s ease-in-out infinite;
+        .main-title {
+            color: #e75480;
+            font-size: 30px;
         }
 
-        @keyframes float {
-            50% { transform: translateY(-9px); }
+        .birthday-heading {
+            color: #9b59b6;
+            margin: 15px 0;
         }
 
-        .brand {
-            font-size: 13px;
-            letter-spacing: 4px;
+        .section-heading {
+            color: #d94c83;
+            margin: 30px 0 18px;
+        }
+
+        /* Individual Reveal Cards */
+
+        .reveal-card {
+            position: relative;
+            margin: 16px 0;
+            overflow: hidden;
+            border: 1px solid #f1c6dc;
+            border-radius: 16px;
+            background: #fff8fc;
+        }
+
+        .reveal-inner {
+            filter: blur(9px);
+            transition: filter .7s ease;
+            pointer-events: none;
+        }
+
+        .reveal-card.revealed .reveal-inner {
+            filter: blur(0);
+            pointer-events: auto;
+        }
+
+        .reveal-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+            border: none;
+            background: rgba(255,255,255,.12);
+            cursor: pointer;
+            transition: opacity .5s ease;
+        }
+
+        .reveal-overlay span:first-child {
+            font-size: 19px;
             font-weight: bold;
-            opacity: 0.65;
+            letter-spacing: 2px;
+            color: #a43d70;
+            text-shadow: 0 2px 8px rgba(255,255,255,.9);
         }
 
-        h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(28px, 7vw, 43px);
-            margin: 18px 0;
-        }
-
-        .recipient {
-            font-size: 23px;
-            margin: 12px 0;
+        .reveal-overlay span:last-child {
+            font-size: 15px;
             font-weight: bold;
+            color: #a43d70;
         }
 
-        .birthday-subtitle {
-            font-size: 17px;
-            opacity: 0.8;
+        .reveal-card.revealed .reveal-overlay {
+            opacity: 0;
+            pointer-events: none;
         }
 
-        .photo-frame {
-            margin: 28px auto;
-            padding: 8px;
-            max-width: 390px;
-            border-radius: 22px;
-            background: linear-gradient(135deg, #ff9aaf, #c084fc);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-        }
+        /* Photo Gallery */
 
-        .photo-frame img {
+        .birthday-photo {
             display: block;
             width: 100%;
             max-height: 450px;
-            object-fit: cover;
-            border-radius: 16px;
+            object-fit: contain;
+            background: #fceaf2;
         }
 
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 24px;
-            margin: 30px 0 15px;
+        .photo-label,
+        .video-label {
+            padding: 12px;
+            color: #a43d70;
+            font-weight: bold;
+            background: #fff0f7;
         }
 
-        .message-card {
-            padding: 20px;
-            margin: 15px 0;
-            border-radius: 16px;
-            background: rgba(255,255,255,0.75);
-            border: 1px solid rgba(220,150,180,0.3);
-            box-shadow: 0 5px 16px rgba(0,0,0,0.05);
+        /* Video Gallery */
+
+        .birthday-video {
+            display: block;
+            width: 100%;
+            max-height: 450px;
+            background: #111;
+        }
+
+        .photo-note,
+        .video-note {
+            padding: 15px;
+            background: #fff8fc;
+            color: #69445a;
+            font-size: 15px;
+            line-height: 1.8;
+            text-align: left;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            border-top: 1px solid #f1c6dc;
+        }
+
+        .photo-note-title,
+        .video-note-title {
+            display: block;
+            margin-bottom: 6px;
+            color: #a43d70;
+            font-weight: bold;
+        }
+
+        /* Message Cards */
+
+        .message-content {
+            padding: 22px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            color: #444;
             text-align: left;
         }
 
-        .message-number {
-            font-size: 12px;
+        .message-title {
+            padding: 15px;
+            background: #fff0f7;
+            color: #a43d70;
+            font-size: 15px;
             font-weight: bold;
-            letter-spacing: 2px;
-            opacity: 0.65;
-            margin-bottom: 10px;
-        }
-
-        .message-text {
-            white-space: pre-wrap;
-            line-height: 1.9;
-            font-size: 16px;
-            overflow-wrap: anywhere;
+            text-align: left;
         }
 
         .sender {
             margin-top: 30px;
-            font-size: 17px;
-            line-height: 1.8;
-        }
-
-        .sender strong {
-            font-family: 'Great Vibes', cursive;
-            font-size: 30px;
+            color: #888;
         }
 
         .footer {
-            margin-top: 35px;
+            margin-top: 25px;
+            color: #b56b91;
             font-size: 13px;
-            opacity: 0.65;
         }
 
-        .heart {
-            display: inline-block;
-            animation: heartbeat 1.2s infinite;
-        }
-
-        @keyframes heartbeat {
-            50% { transform: scale(1.3); }
-        }
-
-        /* 01 Romantic */
-        .theme-romantic {
-            background: linear-gradient(135deg, #ffd6e7, #fbc2eb, #fce4ec);
-            color: #9b285b;
-        }
-        .theme-romantic .birthday-card {
-            background: #fff5fa;
-            border: 2px solid #f5b5cf;
-        }
-
-        /* 02 Cute */
-        .theme-cute {
-            background: linear-gradient(135deg, #c9f0ff, #e2d5ff);
-            color: #445b9a;
-        }
-        .theme-cute .birthday-card {
-            background: #f5fbff;
-            border-radius: 35px;
-        }
-        .theme-cute .message-card {
-            border-radius: 25px;
-            background: #eaf7ff;
-        }
-
-        /* 03 Royal */
-        .theme-royal {
-            background: linear-gradient(135deg, #15102c, #39205e);
-            color: #f8d987;
-        }
-        .theme-royal .birthday-card {
-            background: #21183c;
-            border: 2px solid #c8a34b;
-        }
-        .theme-royal .message-card {
-            background: #30234e;
-            border-color: #9e813e;
-        }
-
-        /* 04 Minimal */
-        .theme-minimal {
-            background: #eeeeee;
-            color: #292929;
-        }
-        .theme-minimal .birthday-card {
-            background: #ffffff;
-            border-radius: 8px;
-            box-shadow: none;
-        }
-        .theme-minimal .message-card {
-            border-radius: 5px;
-            box-shadow: none;
-            border-left: 4px solid #777;
-        }
-
-        /* 05 Floral */
-        .theme-floral {
-            background: linear-gradient(135deg, #f9e1e9, #d9ead3);
-            color: #5b7051;
-        }
-        .theme-floral .birthday-card {
-            background: #fffaf5;
-            border: 2px solid #c4d5ae;
-        }
-        .theme-floral .message-card {
-            background: #f4f8ee;
-        }
-
-        /* 06 Dark */
-        .theme-dark {
-            background: linear-gradient(135deg, #090909, #252525);
-            color: #ffffff;
-        }
-        .theme-dark .birthday-card {
-            background: #181818;
-            border: 1px solid #555;
-        }
-        .theme-dark .message-card {
-            background: #262626;
-            border-color: #555;
-        }
-
-        /* 07 Pastel */
-        .theme-pastel {
-            background: linear-gradient(135deg, #fce1f0, #d9e9ff, #e0f5e5);
-            color: #66517c;
-        }
-        .theme-pastel .birthday-card {
-            background: #fffbff;
-        }
-        .theme-pastel .message-card {
-            background: #f3edff;
-        }
-
-        /* 08 Party */
-        .theme-party {
-            background: linear-gradient(135deg, #ffcf70, #ff8cba, #9a8cff);
-            color: #54245e;
-        }
-        .theme-party .birthday-card {
-            background: #fff9ed;
-            border: 3px dashed #ed9b45;
-        }
-        .theme-party .message-card {
-            background: #fff0d5;
-        }
-
-        /* 09 Elegant */
-        .theme-elegant {
-            background: linear-gradient(135deg, #e7dfd0, #b9a58b);
-            color: #493d30;
-        }
-        .theme-elegant .birthday-card {
-            background: #faf6ed;
-            border: 2px solid #a58b64;
-        }
-        .theme-elegant .message-card {
-            background: #f1eadc;
-            border-color: #c4ae8c;
-        }
-
-        /* 10 Surprise */
-        .theme-surprise {
-            background: linear-gradient(135deg, #21114b, #702c91, #e04c91);
-            color: #ffffff;
-        }
-        .theme-surprise .birthday-card {
-            background: #301b50;
-            border: 2px solid #e9a9ff;
-        }
-        .theme-surprise .message-card {
-            background: #48275f;
-            border-color: #a96dc4;
-        }
-
-        .theme-dark .photo-frame,
-        .theme-royal .photo-frame,
-        .theme-surprise .photo-frame {
-            background: linear-gradient(135deg, #f6d365, #fda085);
-        }
-
-        @media(max-width: 480px) {
+        @media (max-width: 480px) {
             body {
-                padding: 15px 10px;
+                padding: 12px;
+                background-attachment: scroll;
             }
 
-            .birthday-card {
-                padding: 25px 16px;
-                border-radius: 20px;
+            .surprise-content {
+                margin: 15px auto;
+                padding: 20px 15px;
             }
 
-            .message-card {
-                padding: 15px;
+            .unlock-card h1 {
+                font-size: 52px;
             }
 
-            .photo-frame {
-                max-width: 100%;
+            .main-title {
+                font-size: 25px;
             }
-        }
-
-        body.bengali {
-            font-family: 'Noto Sans Bengali', sans-serif;
-        }
-
-        body.bengali h1,
-        body.bengali .section-title {
-            font-family: 'Noto Sans Bengali', sans-serif;
         }
     </style>
 </head>
 
-<body class="theme-{{ wish.theme }} {% if wish.language == 'bn' %}bengali{% endif %}">
-
-<div class="birthday-card">
-
-    <div class="top-decoration">🎈 🎂 🎉</div>
-
-    <div class="brand">WISHCRAFT</div>
-
-    <h1>{{ wish.title }}</h1>
-
-    {% if wish.language == 'bn' %}
-        <div class="recipient">
-            শুভ জন্মদিন, {{ wish.recipient_name }}! ❤️
-        </div>
-        <p class="birthday-subtitle">
-            আজকের দিনটি হোক আনন্দে ভরা!
-        </p>
-    {% else %}
-        <div class="recipient">
-            Happy Birthday, {{ wish.recipient_name }}! ❤️
-        </div>
-        <p class="birthday-subtitle">
-            May your special day be filled with happiness!
-        </p>
+<body
+    class="theme-{{ wish.theme }}"
+    {% if wish.background_photo %}
+    style="--theme-bg: url('{{ wish.background_photo.url }}');"
     {% endif %}
+>
 
-    {% if wish.photo %}
-        <div class="photo-frame">
-            <img src="{{ wish.photo.url }}" alt="Birthday Photo">
+    <!-- Unlock Screen -->
+
+    <div class="unlock-screen" id="unlockScreen">
+
+        <div class="unlock-card">
+
+            <h1>A Surprise For You</h1>
+
+            <form id="unlockForm">
+
+                <input
+                    type="text"
+                    id="visitorName"
+                    placeholder="Enter your name / আপনার নাম লিখুন"
+                    required
+                    autocomplete="off"
+                >
+
+                <button type="submit">
+                    Unlock My Surprise 🔓
+                </button>
+
+            </form>
+
         </div>
-    {% endif %}
 
-    <div class="section-title">
-        {% if wish.language == 'bn' %}
-            তোমার জন্য কিছু কথা 💌
-        {% else %}
-            Special Messages For You 💌
+    </div>
+
+
+    <!-- Birthday Surprise -->
+
+    <div class="surprise-content" id="surpriseContent">
+
+        {% if wish.title %}
+            <h1 class="main-title">
+                🎂 {{ wish.title }}
+            </h1>
         {% endif %}
-    </div>
 
-    <div class="message-card">
-        <div class="message-number">MESSAGE 01</div>
-        <div class="message-text">{{ wish.message }}</div>
-    </div>
+        <h2 class="birthday-heading">
+            Happy Birthday, {{ wish.recipient_name }}! 🎉
+        </h2>
 
-    {% for item in extra_messages %}
-        <div class="message-card">
-            <div class="message-number">
-                MESSAGE {{ forloop.counter|add:1|stringformat:"02d" }}
-            </div>
-            <div class="message-text">{{ item.message }}</div>
+
+        <!-- Birthday Photos -->
+
+        {% if wish.photo or photos %}
+
+            <h2 class="section-heading">
+                📸 Birthday Memories
+            </h2>
+
+            {% if wish.photo %}
+
+                <div class="reveal-card">
+
+                    <div class="reveal-inner">
+
+                        <img
+                            src="{{ wish.photo.url }}"
+                            alt="Birthday Photo"
+                            class="birthday-photo"
+                        >
+
+                        <div class="photo-label">
+                            Birthday Photo
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="reveal-overlay">
+                        <span>CLICK HERE</span>
+                        <span>এখানে ক্লিক করুন</span>
+                    </button>
+
+                </div>
+
+            {% endif %}
+
+
+            {% for photo_item in photos %}
+
+                <div class="reveal-card">
+
+                    <div class="reveal-inner">
+
+                        <img
+                            src="{{ photo_item.photo.url }}"
+                            alt="Birthday Memory"
+                            class="birthday-photo"
+                        >
+
+                        <div class="photo-label">
+                            Birthday Memory {{ forloop.counter }}
+                        </div>
+
+                        {% if photo_item.note %}
+
+                            <div class="photo-note">
+                                <span class="photo-note-title">
+                                    📝 A Special Memory
+                                </span>
+
+                                {{ photo_item.note }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <button type="button" class="reveal-overlay">
+                        <span>CLICK HERE</span>
+                        <span>এখানে ক্লিক করুন</span>
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- Birthday Videos -->
+
+        {% if videos %}
+
+            <h2 class="section-heading">
+                🎬 Birthday Videos
+            </h2>
+
+            {% for video_item in videos %}
+
+                <div class="reveal-card">
+
+                    <div class="reveal-inner">
+
+                        <video
+                            class="birthday-video"
+                            controls
+                            playsinline
+                            preload="metadata"
+                        >
+                            <source src="{{ video_item.video.url }}">
+                            Your browser does not support video playback.
+                        </video>
+
+                        <div class="video-label">
+                            Birthday Video {{ forloop.counter }}
+                        </div>
+
+                        {% if video_item.note %}
+
+                            <div class="video-note">
+                                <span class="video-note-title">
+                                    📝 A Special Memory
+                                </span>
+
+                                {{ video_item.note }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <button type="button" class="reveal-overlay">
+                        <span>CLICK HERE</span>
+                        <span>এখানে ক্লিক করুন</span>
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- Special Messages -->
+
+        {% if wish.message or extra_messages %}
+
+            <h2 class="section-heading">
+                💌 Your Special Messages
+            </h2>
+
+            {% if wish.message %}
+
+                <div class="reveal-card">
+
+                    <div class="reveal-inner">
+
+                        <div class="message-title">
+                            Birthday Message ❤️
+                        </div>
+
+                        <div class="message-content">{{ wish.message }}</div>
+
+                    </div>
+
+                    <button type="button" class="reveal-overlay">
+                        <span>CLICK HERE</span>
+                        <span>এখানে ক্লিক করুন</span>
+                    </button>
+
+                </div>
+
+            {% endif %}
+
+
+            {% for item in extra_messages %}
+
+                <div class="reveal-card">
+
+                    <div class="reveal-inner">
+
+                        <div class="message-title">
+                            Special Message {{ forloop.counter }} 💖
+                        </div>
+
+                        <div class="message-content">{{ item.message }}</div>
+
+                    </div>
+
+                    <button type="button" class="reveal-overlay">
+                        <span>CLICK HERE</span>
+                        <span>এখানে ক্লিক করুন</span>
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <p class="sender">
+            With love, {{ wish.sender_name }} ❤️
+        </p>
+
+        <div class="footer">
+            Made with ❤️ by WishCraft
         </div>
-    {% endfor %}
 
-    <div class="sender">
-        {% if wish.language == 'bn' %}
-            অনেক ভালোবাসা ও শুভকামনায়,
-        {% else %}
-            With love and best wishes,
-        {% endif %}
-        <br>
-        <strong>{{ wish.sender_name }}</strong>
     </div>
 
-    <div class="footer">
-        <span class="heart">❤️</span>
-        Made with WishCraft
-        <br>
-        Every wish tells a beautiful story.
-    </div>
 
-</div>
+    <!-- JavaScript -->
+
+    <script>
+
+        // Unlock System
+
+        const unlockForm = document.getElementById('unlockForm');
+
+        unlockForm.addEventListener('submit', function(event) {
+
+            event.preventDefault();
+
+            const visitorName =
+                document.getElementById('visitorName').value.trim();
+
+            if (!visitorName) {
+                return;
+            }
+
+            document.getElementById('unlockScreen').style.display = 'none';
+
+            document.getElementById('surpriseContent').style.display = 'block';
+
+        });
+
+
+        // Individual Photo, Video and Message Reveal
+
+        const revealButtons = document.querySelectorAll('.reveal-overlay');
+
+        revealButtons.forEach(function(button) {
+
+            button.addEventListener('click', function() {
+
+                const card = this.closest('.reveal-card');
+
+                card.classList.add('revealed');
+
+            });
+
+        });
+
+    </script>
 
 </body>
 </html>

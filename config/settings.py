@@ -1,23 +1,17 @@
 
 import os
 from pathlib import Path
-INSTALLED_APPS = [
-    'cloudinary_storage',
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'cloudinary',
-    'wishes',
-]
+
 import dj_database_url
 from dotenv import load_dotenv
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / '.env')
+
+
+# Security Settings
 
 SECRET_KEY = os.getenv(
     'SECRET_KEY',
@@ -31,6 +25,9 @@ ALLOWED_HOSTS = os.getenv(
     '127.0.0.1,localhost'
 ).split(',')
 
+
+# Installed Applications
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -38,8 +35,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    'cloudinary',
+    'cloudinary_storage',
+
     'wishes',
 ]
+
+
+# Middleware
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -52,7 +56,13 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+
+# URL Configuration
+
 ROOT_URLCONF = 'config.urls'
+
+
+# Templates
 
 TEMPLATES = [
     {
@@ -69,7 +79,11 @@ TEMPLATES = [
     },
 ]
 
+
 WSGI_APPLICATION = 'config.wsgi.application'
+
+
+# Database Configuration
 
 DATABASE_URL = os.getenv('DATABASE_URL')
 
@@ -89,6 +103,9 @@ else:
         }
     }
 
+
+# Password Validation
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -104,23 +121,54 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+
+# Internationalization
+
 LANGUAGE_CODE = 'en-us'
+
 TIME_ZONE = 'Asia/Dhaka'
+
 USE_I18N = True
+
 USE_TZ = True
 
+
+# Static Files Configuration
+
 STATIC_URL = '/static/'
+
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
+
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+
+# Media Files Configuration
+
 MEDIA_URL = '/media/'
+
+
+# Email Configuration
+
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
+
+# Default Primary Key
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# Cloudinary Configuration
+
 CLOUDINARY_STORAGE = {
     'CLOUD_NAME': os.getenv('CLOUDINARY_CLOUD_NAME'),
     'API_KEY': os.getenv('CLOUDINARY_API_KEY'),
     'API_SECRET': os.getenv('CLOUDINARY_API_SECRET'),
 }
+
+
+# Storage Configuration
 
 STORAGES = {
     'default': {

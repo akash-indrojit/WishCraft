@@ -1,8 +1,16 @@
 
 from django import forms
-from .models import BirthdayWish, BirthdayWishMessage
+from .models import BirthdayWish
+
 
 class BirthdayWishForm(forms.ModelForm):
+
+    title = forms.CharField(
+        required=False,
+        widget=forms.TextInput(attrs={
+            'placeholder': 'Happy Birthday! (Optional)'
+        })
+    )
 
     class Meta:
         model = BirthdayWish
@@ -12,12 +20,13 @@ class BirthdayWishForm(forms.ModelForm):
             'sender_name',
             'title',
             'message',
-            'photo',
+            'background_photo',
             'language',
             'theme',
         ]
 
         widgets = {
+
             'recipient_name': forms.TextInput(attrs={
                 'placeholder': 'Enter birthday person name'
             }),
@@ -26,25 +35,9 @@ class BirthdayWishForm(forms.ModelForm):
                 'placeholder': 'Your name'
             }),
 
-            'title': forms.TextInput(attrs={
-                'placeholder': 'Happy Birthday!'
-            }),
-
             'message': forms.Textarea(attrs={
                 'placeholder': 'Write your birthday message...',
                 'rows': 5
             }),
-        }
 
-class BirthdayWishMessageForm(forms.ModelForm):
-
-    class Meta:
-        model = BirthdayWishMessage
-        fields = ['message']
-
-        widgets = {
-            'message': forms.Textarea(attrs={
-                'placeholder': 'Write another birthday message...',
-                'rows': 4,
-            }),
         }
